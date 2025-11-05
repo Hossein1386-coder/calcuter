@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ماشین حساب</title>
+    <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Mathematical symbols in background with animations -->
+        <div class="background-symbols">
+            <div class="symbol symbol-1" data-symbol="π">π</div>
+            <div class="symbol symbol-2" data-symbol="∑">∑</div>
+            <div class="symbol symbol-3" data-symbol="∫">∫</div>
+            <div class="symbol symbol-4" data-symbol="√">√</div>
+            <div class="symbol symbol-5" data-symbol="∞">∞</div>
+            <div class="symbol symbol-6" data-symbol="≈">≈</div>
+            <div class="symbol symbol-7" data-symbol="±">±</div>
+            <div class="symbol symbol-8" data-symbol="÷">÷</div>
+            <div class="symbol symbol-9" data-symbol="×">×</div>
+            <div class="symbol symbol-10" data-symbol="∆">∆</div>
+            <div class="symbol symbol-11" data-symbol="+">+</div>
+            <div class="symbol symbol-12" data-symbol="-">-</div>
+        </div>
+
+        <!-- Calculator -->
+        <div class="calculator">
+            <!-- Display -->
+            <div class="display">
+                <div class="previous-operation" id="previousOperation"></div>
+                <div class="current-value" id="currentValue">0</div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="buttons">
+                <!-- Row 1 -->
+                <button class="btn btn-function" onclick="calculator.clear()">AC</button>
+                <button class="btn btn-function" onclick="calculator.toggleSign()">+/-</button>
+                <button class="btn btn-function" onclick="calculator.percentage()">%</button>
+                <button class="btn btn-operator" onclick="calculator.setOperation('÷')">÷</button>
+
+                <!-- Row 2 -->
+                <button class="btn btn-number" onclick="calculator.appendNumber('7')">7</button>
+                <button class="btn btn-number" onclick="calculator.appendNumber('8')">8</button>
+                <button class="btn btn-number" onclick="calculator.appendNumber('9')">9</button>
+                <button class="btn btn-operator" onclick="calculator.setOperation('×')">×</button>
+
+                <!-- Row 3 -->
+                <button class="btn btn-number" onclick="calculator.appendNumber('4')">4</button>
+                <button class="btn btn-number" onclick="calculator.appendNumber('5')">5</button>
+                <button class="btn btn-number" onclick="calculator.appendNumber('6')">6</button>
+                <button class="btn btn-operator" onclick="calculator.setOperation('-')">-</button>
+
+                <!-- Row 4 -->
+                <button class="btn btn-number" onclick="calculator.appendNumber('1')">1</button>
+                <button class="btn btn-number" onclick="calculator.appendNumber('2')">2</button>
+                <button class="btn btn-number" onclick="calculator.appendNumber('3')">3</button>
+                <button class="btn btn-operator" onclick="calculator.setOperation('+')">+</button>
+
+                <!-- Row 5 -->
+                <button class="btn btn-number btn-zero" onclick="calculator.appendNumber('0')">0</button>
+                <button class="btn btn-number" onclick="calculator.appendNumber('.')">.</button>
+                <button class="btn btn-operator" onclick="calculator.calculate()">=</button>
+            </div>
+
+            <!-- Backspace button -->
+            <button class="btn btn-delete" onclick="calculator.backspace()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+                    <line x1="18" y1="9" x2="12" y2="15"></line>
+                    <line x1="12" y1="9" x2="18" y2="15"></line>
+                </svg>
+                پاک کردن
+            </button>
+        </div>
+    </div>
+
+    <script src="calculator.js"></script>
+</body>
+</html>
