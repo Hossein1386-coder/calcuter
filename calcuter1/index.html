@@ -1,0 +1,122 @@
+ <!doctype html>
+ <html lang="fa" dir="rtl">
+ <head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>ماشین‌حساب </title>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="styles.css">
+ </head>
+ <body>
+   <canvas id="bg" class="bg-canvas"></canvas>
+   <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <h1>ماشین‌حساب</h1>
+      </div>
+        <div class="controls">
+          <button id="copy-result" class="button" title="کپی نتیجه">📋</button>
+          <button id="sci-toggle" class="button" title="نمایش حالت علمی">SCI</button>
+          <button id="mode-toggle" class="button" title="درجه/رادیان">DEG</button>
+          <button id="mic-toggle" class="button" title="ورود صوتی">🎤</button>
+          <button id="sound-toggle" class="button" title="صدا">🔊</button>
+        </div>
+    </div>
+
+    <div class="con">
+      <section class="panel tiltable">
+        <div class="display">
+          <div id="sub-display" class="sub-display"></div>
+          <div id="main-display" class="main-display">0</div>
+        </div>
+        <div class="keys">
+          <div class="grid">
+            <button class="key danger" data-type="ctrl" data-key="C">C</button>
+            <button class="key" data-type="ctrl" data-key="CE">CE</button>
+            <button class="key" data-type="ctrl" data-key="BS">⌫</button>
+            <button class="key op" data-type="op" data-key="/">÷</button>
+
+            <button class="key" data-type="num" data-key="7">7</button>
+            <button class="key" data-type="num" data-key="8">8</button>
+            <button class="key" data-type="num" data-key="9">9</button>
+            <button class="key op" data-type="op" data-key="*">×</button>
+
+            <button class="key" data-type="num" data-key="4">4</button>
+            <button class="key" data-type="num" data-key="5">5</button>
+            <button class="key" data-type="num" data-key="6">6</button>
+            <button class="key op" data-type="op" data-key="-">−</button>
+
+            <button class="key" data-type="num" data-key="1">1</button>
+            <button class="key" data-type="num" data-key="2">2</button>
+            <button class="key" data-type="num" data-key="3">3</button>
+            <button class="key op" data-type="op" data-key="+">+</button>
+
+            <button class="key" data-type="ctrl" data-key="%">%</button>
+            <button class="key" data-type="num" data-key="0">0</button>
+            <button class="key" data-type="ctrl" data-key="+/-">±</button>
+            <button class="key eq" data-type="eq" data-key="=">=</button>
+          </div>
+
+          <div id="adv-grid" class="grid adv-grid">
+          <button class="key op" data-type="fn" data-key="(">(</button>
+          <button class="key op" data-type="fn" data-key=")">)</button>
+          <button class="key op" data-type="op" data-key="^">^</button>
+          <button class="key" data-type="const" data-key="π">π</button>
+          <button class="key" data-type="const" data-key="e">e</button>
+
+          <button class="key" data-type="fn" data-key="sin">sin</button>
+          <button class="key" data-type="fn" data-key="cos">cos</button>
+          <button class="key" data-type="fn" data-key="tan">tan</button>
+          <button class="key" data-type="fn" data-key="log">log</button>
+          <button class="key" data-type="fn" data-key="ln">ln</button>
+
+          <button class="key" data-type="fn" data-key="asin">asin</button>
+          <button class="key" data-type="fn" data-key="acos">acos</button>
+          <button class="key" data-type="fn" data-key="atan">atan</button>
+          <button class="key" data-type="fn" data-key="sinh">sinh</button>
+          <button class="key" data-type="fn" data-key="cosh">cosh</button>
+
+          <button class="key" data-type="fn" data-key="tanh">tanh</button>
+          <button class="key" data-type="fn" data-key="√">√</button>
+          <button class="key" data-type="fn" data-key="x²">x²</button>
+          <button class="key" data-type="fn" data-key="x³">x³</button>
+          <button class="key" data-type="fn" data-key="1/x">1/x</button>
+          <button class="key" data-type="fn" data-key="!">n!</button>
+
+          <button class="key" data-type="fn" data-key="abs">abs</button>
+          <button class="key" data-type="fn" data-key="floor">floor</button>
+          <button class="key" data-type="fn" data-key="ceil">ceil</button>
+          <button class="key" data-type="fn" data-key="round">round</button>
+          <button class="key" data-type="fn" data-key="mod">mod</button>
+
+          <button class="key" data-type="fn" data-key="rand">rand</button>
+          <button class="key" data-type="mem" data-key="MC">MC</button>
+          <button class="key" data-type="mem" data-key="MR">MR</button>
+          <button class="key" data-type="mem" data-key="M+">M+</button>
+          <button class="key" data-type="mem" data-key="M-">M-</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel history">
+        <header>
+          <div>
+            سابقه
+            <span id="history-count" class="badge">0</span>
+          </div>
+          <button id="clear-history" class="button">پاک‌کردن</button>
+        </header>
+        <ul id="history-list" class="history-list"></ul>
+      </aside>
+    </div>
+
+    <div class="footer-note">کلیدهای صفحه‌کلید: 0-9، + - * / ( ) % ، Enter ، Backspace ، Escape</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+ </html>
+
